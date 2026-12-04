@@ -19,6 +19,10 @@ authors:
     given-names: Imane
     orcid: "https://orcid.org/0000-0002-3864-4376"
     affiliation: "Research, Development and Innovation Laboratory, Mundiapolis University"
+  - family-names: Khan
+    given-names: Md. Rahat
+    orcid: "https://orcid.org/0000-0002-9197-0365"
+    affiliation: "Army Institute of Business Administration (Army IBA), Savar, Bangladesh University of Professionals"
 version: "1.0.0"
 date-released: "2026-12-04"
 license: MIT
@@ -38,3 +42,5 @@ preferred-citation:
       given-names: Sofia
     - family-names: Hasani
       given-names: Imane
+    - family-names: Khan
+      given-names: Md. Rahat

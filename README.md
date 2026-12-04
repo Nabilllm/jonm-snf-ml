@@ -2,7 +2,7 @@
 
 Companion code for the manuscript **"Explainable, Metaheuristic-Optimised Neural Networks for Nurse-Manager Forecasting of Skilled Nursing Facility Costs and Length of Stay"**, submitted to the *Journal of Nursing Management* (Manuscript ID 9981724, Revision 1).
 
-> Authors: Nabil Lamii, Sudhir Rana, Sofia Benhida, Imane Hasani
+> Authors: Nabil Lamii, Sudhir Rana, Sofia Benhida, Imane Hasani, Md. Rahat Khan
 > Corresponding author: Nabil Lamii — `nabil.lamii@lu.ac.ae`
 
 ---
@@ -98,7 +98,7 @@ If you use this pipeline, please cite the manuscript and the archived code:
 
 ```bibtex
 @software{lamii_jonm_snf_ml_2026,
-  author  = {Lamii, Nabil and Rana, Sudhir and Benhida, Sofia and Hasani, Imane},
+  author  = {Lamii, Nabil and Rana, Sudhir and Benhida, Sofia and Hasani, Imane and Khan, Md. Rahat},
   title   = {Explainable Metaheuristic ANN for SNF Cost and Length-of-Stay Prediction},
   year    = {2026},
   version = {1.0.0},
