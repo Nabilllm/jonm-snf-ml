@@ -1,0 +1,22 @@
+# Random-seed enumeration for full reproducibility.
+# Every stochastic component of the pipeline reads its seed from this file.
+
+global_seed: 42
+
+# Per-fold seeds. The outer CV splitter uses global_seed; model-level
+# randomness inside each fold uses the fold's own seed so that re-running
+# a single fold reproduces that fold exactly.
+cv_fold_seeds:
+  fold_0: 101
+  fold_1: 102
+  fold_2: 103
+  fold_3: 104
+  fold_4: 105
+
+# Metaheuristic restart seeds (three independent restarts per target per algorithm).
+metaheuristic_restart_seeds:
+  gwo: [2001, 2002, 2003]
+  woa: [3001, 3002, 3003]
+
+# SHAP explainer seed for background sampling.
+shap_seed: 42

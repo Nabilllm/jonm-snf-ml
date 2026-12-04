@@ -1,0 +1,65 @@
+# Default pipeline configuration.
+# Every stochastic step reads its seed from configs/seeds.yaml.
+
+# --- Data paths (relative to repo root) ---
+data:
+  provider_aggregate: data/0-DATASET1.csv
+  rug_aggregate:      data/0-DATASET3.csv
+  # Set these two to point to the 2015 release if you want temporal validation:
+  provider_aggregate_2015: data/DATASET1_2015.csv
+  rug_aggregate_2015:      data/DATASET3_2015.csv
+
+# --- Target columns ---
+targets:
+  cost: "Total SNF Medicare Payment Amount"      # dollars; log1p-transformed before training
+  los:  "Average Length of Stay (Days)"          # days; not transformed
+
+# --- Preprocessing ---
+preprocessing:
+  variance_threshold: 0.01       # drop near-constant features
+  impute_strategy: "median"      # robust to right-skewed administrative data
+  categorical_encoder: "label"   # label-encode State (51 levels); one-hot would be sparse
+  log_transform_cost: true       # apply log1p to cost target before training
+
+# --- Cross-validation ---
+cv:
+  outer_folds: 5                 # 5-fold stratified CV for generalisation estimation
+  inner_folds: 3                 # 3-fold nested CV used by metaheuristic HPO
+  strata_quantiles_cost: 5       # stratify on cost quintiles
+  strata_quantiles_los:  4       # stratify on LOS quartiles
+
+# --- Metaheuristic hyperparameter optimisation (GWO, WOA) ---
+metaheuristic:
+  n_agents: 10                   # population size per algorithm
+  n_iters: 20                    # max iterations
+  n_restarts: 3                  # independent restarts; best-of-restart retained
+  convergence_patience: 5        # stop if fitness < 1% improvement over N iters
+  inner_epochs: 30               # epochs used to score each candidate in inner CV
+  inner_patience: 6              # early stopping during candidate scoring
+  final_epochs: 120              # epochs used for final retraining of best HP
+  final_patience: 10
+  batch_size: 128
+
+# --- Metaheuristic search bounds (8-dimensional continuous vector) ---
+# Indices: [n_layers, u1, u2, u3, u4, dropout, log10_lr, optimiser_idx]
+search_space:
+  n_layers: [1, 4]
+  units_per_layer: [8, 256]      # applies to each of the 4 unit slots
+  dropout: [0.0, 0.5]
+  log10_learning_rate: [-4.0, -2.0]
+  optimiser_indices:
+    0: adam
+    1: rmsprop
+    2: sgd
+    3: nadam
+
+# --- Explainability ---
+shap:
+  background_samples: 200        # DeepExplainer background
+  explain_samples: 500           # SHAP values computed on this many test rows
+
+# --- Output paths ---
+output:
+  tables_dir: results/tables
+  figures_dir: results/figures
+  models_dir:  results/models

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "Explainable Metaheuristic ANN for SNF Cost and Length-of-Stay Prediction"
+message: "If you use this software, please cite both the software and the manuscript."
+type: software
+authors:
+  - family-names: Lamii
+    given-names: Nabil
+    orcid: "https://orcid.org/0000-0002-2190-5162"
+    affiliation: "College of Business, Liwa University"
+  - family-names: Rana
+    given-names: Sudhir
+    orcid: "https://orcid.org/0000-0002-9910-1930"
+    affiliation: "College of Business, Liwa University"
+  - family-names: Benhida
+    given-names: Sofia
+    orcid: "https://orcid.org/0009-0007-9273-5192"
+    affiliation: "Research, Development and Innovation Laboratory, Mundiapolis University"
+  - family-names: Hasani
+    given-names: Imane
+    orcid: "https://orcid.org/0000-0002-3864-4376"
+    affiliation: "Research, Development and Innovation Laboratory, Mundiapolis University"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/Nabilllm/jonm-snf-ml"
+doi: "10.5281/zenodo.XXXXXXX"
+preferred-citation:
+  type: article
+  title: "Explainable, Metaheuristic-Optimised Neural Networks for Nurse-Manager Forecasting of Skilled Nursing Facility Costs and Length of Stay"
+  journal: "Journal of Nursing Management"
+  year: 2026
+  authors:
+    - family-names: Lamii
+      given-names: Nabil
+    - family-names: Rana
+      given-names: Sudhir
+    - family-names: Benhida
+      given-names: Sofia
+    - family-names: Hasani
+      given-names: Imane

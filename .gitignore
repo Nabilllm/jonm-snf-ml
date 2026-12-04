@@ -1,0 +1,31 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Data (do not commit raw CMS CSVs — users download them themselves) ---
+data/*.csv
+data/*.xlsx
+data/raw/
+!data/README.md
+
+# --- Pipeline outputs ---
+results/
+*.pkl
+*.h5
+*.keras
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
